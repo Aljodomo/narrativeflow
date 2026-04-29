@@ -1,0 +1,26 @@
+id,text,subject,sentiment
+U01,Der Ausverkauf unserer Zukunft,Sell-out of the future,negative
+U02,"Meine Damen und Herren, schaut euch um!",Call to observe surroundings,neutral
+U03,Seht ihr es auch?,Questioning awareness of a problem,neutral
+U04,"Oder seid ihr bereits so betäubt vom süßlichen Gift der Gleichgültigkeit, dass ihr den Abgrund unter euren Füßen ignoriert?",Being numbed by indifference and ignoring danger,negative
+U05,Wir stehen nicht mehr vor der Krise – wir stecken mitten im moralischen und gesellschaftlichen Totalschaden!,Current state of moral and social total damage,negative
+U06,"Während wir hier sitzen und über Nuancen debattieren, wird das Fundament unserer Lebensweise Stein für Stein abgetragen.",Destruction of the foundation of life while debating nuances,negative
+U07,"Es ist eine schleichende Invasion der Verantwortungslosigkeit, die unsere Kinder als erste Opfer fordert.",Creeping invasion of irresponsibility claiming children as first victims,negative
+U08,"Ja, unsere Kinder!",Emphasizing the victimization of children,negative
+U09,"Sie wachsen auf in einer Welt, in der Werte wie Fleiß und Anstand nicht mehr nur belächelt, sondern aktiv bekämpft werden.",Children growing up in a world that actively combats diligence and decency,negative
+U10,"Was wir erleben, ist kein Fortschritt.",Rejection of the notion of progress,negative
+U11,Es ist eine gezielte Zersetzung!,Targeted decomposition of society,negative
+U12,"Man will uns einreden, dass alles relativ ist.",Being persuaded of complete relativism,negative
+U13,"Aber wenn alles gleich viel wert ist, ist nichts mehr etwas wert.",Consequence of relativism: devaluation of everything,negative
+U14,"Wir lassen zu, dass radikale Minderheiten den Takt vorgeben und die schweigende Mehrheit in die moralische Bedeutungslosigkeit drängen.",Allowing radical minorities to dominate and silence the majority,negative
+U15,"Wenn wir heute nicht die Notbremse ziehen, wird es morgen kein „Zurück“ mehr geben.",Urgency of taking drastic action to avoid point of no return,negative
+U16,Die Barbarei klopft nicht mehr nur an die Tür – sie sitzt bereits mit am Tisch und frisst uns den Speicher leer!,Barbarism has already infiltrated and is consuming resources,negative
+U17,Man wird mich einen Hetzer nennen.,Anticipation of being called an agitator,neutral
+U18,"Man wird sagen, ich übertreibe.",Anticipation of being accused of exaggeration,neutral
+U19,"Aber ich frage euch: Ist es Übertreibung, wenn man das brennende Haus löschen will, während andere noch darüber diskutieren, welche Farbe die Flammen haben?",Urgency justified by a burning house analogy,negative
+U20,Hört auf zu nicken!,Command to stop passive agreement,negative
+U21,Hört auf zu warten!,Command to stop waiting,negative
+U22,"Wer jetzt noch schweigt, macht sich mitschuldig am Untergang dessen, was uns heilig ist.",Silence as complicity in the downfall of the sacred,negative
+U23,"Wir müssen das Ruder herumreißen – mit aller Härte, mit aller Entschlossenheit und ohne Rücksicht auf die Befindlichkeiten derer, die uns in dieses Verderben geführt haben!",Need to turn the tide with harshness and disregard for those responsible,negative
+U24,Es ist fünf nach zwölf.,Time metaphor indicating extreme urgency,negative
+U25,Wacht endlich auf!,Call to finally wake up,negative
