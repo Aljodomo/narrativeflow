@@ -1,6 +1,6 @@
 # Narrative Flow
 
-Narrative Flow is an AI-powered workflow that takes a text transcript and automatically extracts specific parts of the text based on predefined definitions. While extracting these parts, the AI also identifies useful metadata about them (such as the subject, the sentiment, etc.) and saves all of these results neatly into a CSV (spreadsheet) file.
+Narrative Flow is an AI-powered workflow that takes a text transcript and automatically extracts specific segments of the text based on predefined definitions. While extracting these segments, the AI also identifies key structural and semantic elements—such as the subject/actor, the action/predicate, the action qualifier, the object/target, and the temporal reference—and saves all of these results neatly into a CSV (spreadsheet) file.
 
 ## Setup
 
