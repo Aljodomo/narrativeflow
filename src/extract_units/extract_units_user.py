@@ -1,19 +1,24 @@
-from .models import TextUnitExtraction
+from .models import TextUnit
+
 
 def EXTRACT_UNITS_USER_PROMPT(speech: str) -> str:
-    schema = TextUnitExtraction.model_json_schema()
+    columns = "|".join(TextUnit.model_fields.keys())
     return f"""
-Analyze the following transcript enclosed in the <transcript> tags. 
-
-First, internally process the text to break it down into meaningful, self-contained text units.
-Second, for each unit, extract the verbatim text, identify its main subject, and determine its sentiment.
-Third, format your final output strictly according to the provided JSON schema.
+<task_execution>
+Analyze the following transcript enclosed in the <transcript> tags according to the system instructions.
 
 <transcript>
 {speech}
 </transcript>
 
-You must return ONLY a single JSON object matching this exact schema:
-
-{schema}
+<output_requirements>
+1. You must return ONLY a single valid CSV format with the following columns:
+{columns}
+2. Do not include markdown formatting or any other text.
+3. Use a pipe (|) character to separate columns instead of a comma.
+4. Enclose all fields in double quotes if they contain pipes or newlines.
+5. Always include all columns of the schema in all the rows of the output.
+6. Always include the header row.
+</output_requirements>
+</task_execution>
 """

@@ -3,6 +3,7 @@ import csv
 import sys
 from pathlib import Path
 from extract_units.extract_units import extract_text_units
+from extract_units.models import TextUnit
 
 
 def main():
@@ -10,20 +11,18 @@ def main():
         description="Extract text units from a text file and save to CSV."
     )
     parser.add_argument("input_path", type=str, help="Path to the input text file")
-    parser.add_argument("output_path", type=str, help="Path for the output CSV file")
-    parser.add_argument("--pro", action="store_true", help="Use the DeepSeek Pro model")
     parser.add_argument(
-        "--re",
-        "--reasoning-effort",
+        "output_path",
         type=str,
-        choices=["low", "medium", "high", "max"],
-        default="low",
-        help="Reasoning effort level",
+        help="Path for the output CSV file which will be created as /output/{input_name}.csv if only directory provided",
     )
     args = parser.parse_args()
 
     input_path = Path(args.input_path)
     output_path = Path(args.output_path)
+    # check if output is a directory
+    if output_path.is_dir():
+        output_path = output_path / f"{input_path.stem}.csv"
 
     if not input_path.exists():
         print(f"Error: Input file '{input_path}' does not exist.")
@@ -33,26 +32,19 @@ def main():
     with open(input_path, "r", encoding="utf-8") as f:
         speech = f.read().strip()
 
-    model_choice = "DeepSeek Pro" if args.pro else "DeepSeek Flash"
-    print(f"Using Model: {model_choice} | Reasoning Effort: {args.re}")
-    result = extract_text_units(speech, use_pro=args.pro, reasoning_effort=args.re)
+    result = extract_text_units(speech)
 
     print(f"Writing {len(result.units)} units to {output_path}...")
+
     output_path.parent.mkdir(parents=True, exist_ok=True)
+
     with open(output_path, "w", newline="", encoding="utf-8") as csvfile:
-        fieldnames = ["id", "text", "subject", "sentiment"]
+        fieldnames = list(TextUnit.model_fields.keys())
         writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
 
         writer.writeheader()
         for unit in result.units:
-            writer.writerow(
-                {
-                    "id": unit.id,
-                    "text": unit.text,
-                    "subject": unit.subject,
-                    "sentiment": unit.sentiment,
-                }
-            )
+            writer.writerow(unit.model_dump())
 
     print("Done!")
 

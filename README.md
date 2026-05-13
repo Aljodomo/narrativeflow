@@ -17,10 +17,11 @@ Go to the official `uv` installation page and follow the simple instructions for
 
 *(You may need to restart your terminal after installing `uv` to make sure it is recognized).*
 
-### 2. Get Your DeepSeek API Key
+### 2. Get Your API Keys
 
-An API key is like a secret password that allows our program to communicate with the AI model.
+An API key is like a secret password that allows our program to communicate with the AI models. You can use DeepSeek, Gemini, or both.
 
+#### DeepSeek API Key
 1. Go to the DeepSeek platform to sign up or log in: [https://platform.deepseek.com/](https://platform.deepseek.com/)
 2. **Top up your account:** You will need a small balance to use the AI. Go to the Top up/Billing section and add some funds ($2 should be more than enough to get started).
 3. Navigate to the API Keys page: [https://platform.deepseek.com/api_keys](https://platform.deepseek.com/api_keys)
@@ -28,16 +29,24 @@ An API key is like a secret password that allows our program to communicate with
 5. Give it a descriptive name (like "Narrative Flow") and create it.
 6. **Copy the key immediately.** It will look like a long string of random characters. Keep this window open or paste the key somewhere safe for a moment.
 
+#### Gemini API Key
+1. Go to Google AI Studio: [https://aistudio.google.com/](https://aistudio.google.com/)
+2. Sign in with your Google account.
+3. Click on "Get API key" in the left sidebar (or navigate to [https://aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey)).
+4. Click "Create API key".
+5. **Copy the key immediately.** Keep this window open or paste the key somewhere safe for a moment.
+
 ### 3. Set Up Your `.env` File
 
-The program needs your API key to function. We store it in a special hidden configuration file called `.env`.
+The program needs your API keys to function. We store them in a special hidden configuration file called `.env`.
 
 1. Open the main folder of this project.
 2. Create a new plain text file and name it exactly `.env` (make sure there is a dot at the beginning and no `.txt` at the end).
 3. Open this new `.env` file using a simple text editor (like Notepad on Windows or TextEdit on Mac).
-4. Type or paste the following line into the file, replacing the placeholder with your actual key:
+4. Type or paste the following lines into the file, replacing the placeholders with your actual keys (you only need to provide the ones you plan to use):
    ```text
-   DEEPSEEK_API_KEY=your_actual_key_goes_here
+   DEEPSEEK_API_KEY=your_deepseek_key_here
+   GEMINI_API_KEY=your_gemini_key_here
    ```
 5. Save the file and close it.
 
@@ -51,19 +60,12 @@ First, you must navigate to your project folder using the `cd` command. For exam
 
 To run the main program that extracts data from a text transcript, type this command and press Enter (the `uv run` command will automatically set up Python for you the first time you run it!):
 ```bash
-uv run extract-units ./transscripts/speech_1.txt ./outputs/output.csv
+uv run scripts/run_extract_units.py ./transscripts/speech_1.txt ./outputs/output.csv
 ```
 
 **Parameters:**
 - `[first]`: path to input transcript
-- `[second]`: output file
-- `--pro`: use deepseek pro model instead of flash
-- `--re`: set deepseek reasoning effort (`low`, `medium`, `high`, `max`)
-
-**Example (Pro model with high reasoning):**
-```bash
-uv run extract-units ./transscripts/speech_1.txt ./outputs/output.csv --pro --re high
-```
+- `[second]`: output file (or output directory)
 
 ### Run the Tests
 
