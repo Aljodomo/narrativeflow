@@ -2,7 +2,7 @@ import argparse
 import csv
 import sys
 from pathlib import Path
-from extract_units.extract_units import extract_text_units
+from extract_units.extract_units_workflow import extract_text_units_langgraph
 from extract_units.models import TextUnit
 
 
@@ -32,7 +32,7 @@ def main():
     with open(input_path, "r", encoding="utf-8") as f:
         speech = f.read().strip()
 
-    result = extract_text_units(speech)
+    result = extract_text_units_langgraph(speech)
 
     print(f"Writing {len(result.units)} units to {output_path}...")
 

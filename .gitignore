@@ -17,3 +17,5 @@ wheels/
 *.code-workspace
 
 .vscode/
+
+/checkpointer/
